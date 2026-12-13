@@ -1,0 +1,10 @@
+Pointwise convergence of linear multiple ergodic averages for one transformation — Lean 4 formalization
+
+Copyright 2026 Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao and Shuhao Zhang.
+
+The original code contributed by the authors in this standalone repository is licensed under the Apache License, Version 2.0 (see LICENSE), with the authors' consent recorded on 2026-12-13. This grant does not change the copyright or licensing of the manuscript or third-party dependencies; their own terms and notices remain applicable.
+
+Original public code snapshot: 2026-12-12.
+https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/commit/f4a42cc88c3f3dce6766aedbb367d35687a26018
+
+Cite the authors and original snapshot using CITATION.cff. The formal verification is relative to registered external mathematical inputs; no independent mathematical certification is implied by the license.
