@@ -10,6 +10,8 @@ This standalone code archive preserves the original public Lean snapshot from **
 
 [Academic project page / 论文介绍](https://shuhaozhangyichen.github.io/papers/linear-pointwise-averages.html) · [Software Heritage permanent source archive](https://archive.softwareheritage.org/swh:1:rev:3278452c037068eabb8a5b07a3d681b1621215fe/) · [Download original code release](https://github.com/shuhaozhangyichen/linear-pointwise-averages-lean/releases/tag/snapshot-2026-12-12)
 
+**Permanent software DOI:** [10.5281/zenodo.25140794](https://doi.org/10.5281/zenodo.25140794) (version v2026.12.13); [all versions](https://doi.org/10.5281/zenodo.25140793).
+
 ## Result and verification status
 
 The manuscript claims almost-everywhere convergence of finite linear multiple ergodic averages for arbitrary integer powers of one invertible measure-preserving transformation, without a mixing hypothesis. The authors' Lean 4.35.0 report is **relative to registered external mathematical axioms** (11 for the bounded-input convergence theorem and 9 for the weak-mixing limit and the distal characteristic-factor formula). It is not foundational or independently certified. Review of the correspondence of external inputs with the cited literature remains necessary.
