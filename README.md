@@ -44,7 +44,7 @@ $$
 
 The same file proves maximality modulo null sets for real $L^2$ functions on distal factors. The [convergence proof](LinearPointwiseFull/MainTheorem.lean) applies Donoso–Sun on the factor. Under weak mixing [the conditional expectations equal the integrals](LinearPointwiseFull/WeakMixingDistal.lean), which gives (1.2) directly.
 
-Both proofs use the finite maxima of Section 4, the sampling estimate of Section 6 and the residue decomposition of Section 7. Lean uses induction on conditional rank bounds, constructs selected limits using a suspension flow and integrates over the phase. The [proof guide](../MANUSCRIPT_MAPPING.md) identifies the remaining differences from the discrete argument.
+Both proofs use the finite maxima of Section 4, the sampling estimate of Section 6 and the residue decomposition of Section 7. Lean uses induction on conditional rank bounds, constructs selected limits using a suspension flow and integrates over the phase. The [proof guide](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/f4a42cc88c3f3dce6766aedbb367d35687a26018/projects/linear-pointwise-averages/MANUSCRIPT_MAPPING.md) identifies the remaining differences from the discrete argument.
 
 ## How to read the verification records
 
@@ -58,16 +58,15 @@ The pointwise theorem for two commuting transformations by Floris van Doorn, Pol
 
 ## Reproduce the checks
 
-Use the [pinned environment](ENVIRONMENT.md) and keep `lake-manifest.json` unchanged. From the repository root, run
+Use the [pinned environment](ENVIRONMENT.md) and keep `lake-manifest.json` unchanged. From the root of a fresh checkout of this standalone repository (where `lakefile.toml` is located), run
 
 ```sh
-cd projects/linear-pointwise-averages/formalization
 lake exe cache get
 python3 tools/sync_auxiliary.py --check
 python3 tools/verify_auxiliary.py
 python3 tools/verify_full.py
 ```
 
-The final command should exit with code `0` and report `complete_relative_to_published_inputs`. The optional `--foundational` mode rejects all external mathematical axioms, including the 13 registered here. [GitHub Actions](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/actions/workflows/linear-pointwise-formalization.yml) shows the check results for each tested commit.
+The final command should exit with code `0` and report `complete_relative_to_published_inputs`. The optional `--foundational` mode rejects all external mathematical axioms, including the 13 registered here. The [original website repository's GitHub Actions](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/actions/workflows/linear-pointwise-formalization.yml) records historical checks; it does not certify commits of this standalone repository. The verification scripts overwrite local check records; see [ENVIRONMENT.md](ENVIRONMENT.md) for how to preserve the original snapshot.
 
 The Lean 4 formalization was developed with AI assistance.

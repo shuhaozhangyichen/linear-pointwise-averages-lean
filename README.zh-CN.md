@@ -44,7 +44,7 @@ $$
 
 同文件中的 `distalFactor_maximal` 从实值 $L^2$ 函数的模零可测性说明该因子的极大性。[主证明](LinearPointwiseFull/MainTheorem.lean)对远因子应用 Donoso–Sun 定理得到收敛。弱混合时，[远因子上的条件期望等于积分](LinearPointwiseFull/WeakMixingDistal.lean)，直接得到 (1.2)。
 
-两个证明都使用第 4 节的有限最大值估计、第 6 节的抽样误差界和第 7 节的剩余类分解。Lean 用条件秩归纳，仍以悬挂流构造选长极限，并按相位积分。[证明索引](../MANUSCRIPT_MAPPING.md)说明与正文纯离散证明的差别。
+两个证明都使用第 4 节的有限最大值估计、第 6 节的抽样误差界和第 7 节的剩余类分解。Lean 用条件秩归纳，仍以悬挂流构造选长极限，并按相位积分。[证明索引](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/f4a42cc88c3f3dce6766aedbb367d35687a26018/projects/linear-pointwise-averages/MANUSCRIPT_MAPPING.md)说明与正文纯离散证明的差别。
 
 ## 如何核对验证结果
 
@@ -58,16 +58,15 @@ Floris van Doorn、Polona Durcik、Joris Roos、Lenka Slavíková 和 Christoph 
 
 ## 复现方法
 
-按[环境说明](ENVIRONMENT.md)安装固定版本的工具链，保留 `lake-manifest.json`。在仓库根目录运行
+按[环境说明](ENVIRONMENT.md)安装固定版本的工具链，保留 `lake-manifest.json`。在此独立仓库的新检出目录根部（即 `lakefile.toml` 所在目录）运行
 
 ```sh
-cd projects/linear-pointwise-averages/formalization
 lake exe cache get
 python3 tools/sync_auxiliary.py --check
 python3 tools/verify_auxiliary.py
 python3 tools/verify_full.py
 ```
 
-最后一条命令的预期退出码为 `0`，状态为 `complete_relative_to_published_inputs`。另加 `--foundational` 会排除全部外部数学公理，包括本工程登记的 13 项。各次在线检查的结果见 [GitHub Actions](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/actions/workflows/linear-pointwise-formalization.yml)。
+最后一条命令的预期退出码为 `0`，状态为 `complete_relative_to_published_inputs`。另加 `--foundational` 会排除全部外部数学公理，包括本工程登记的 13 项。[原主页仓库的 GitHub Actions](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/actions/workflows/linear-pointwise-formalization.yml) 记录历史检查，不代表此独立仓库提交的验证结果。验证脚本会覆盖本地检查记录；原始快照的保留与校验方法见[环境说明](ENVIRONMENT.md)。
 
 形式化工作使用了 AI 辅助。

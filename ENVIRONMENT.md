@@ -17,11 +17,13 @@ An `elan` installation can obtain the version specified by `lean-toolchain`. The
 
 ## Reproduce the complete certificate
 
-Put the pinned Lean toolchain on `PATH`. From the repository root, enter the `formalization` directory and run the following commands.
+Use a POSIX shell (Linux or WSL), Git, Python 3.10 or newer, and the pinned Lean/Lake toolchain on `PATH`. The following commands clone the standalone repository and run the checks from the package root (the directory containing `lakefile.toml`, `lake-manifest.json` and `lean-toolchain`). If you already have a fresh checkout, skip the first two commands and run the rest from its root. Stop if any command fails.
 
 ```sh
-cd projects/linear-pointwise-averages/formalization
+git clone https://github.com/shuhaozhangyichen/linear-pointwise-averages-lean.git
+cd linear-pointwise-averages-lean
 lake exe cache get
+git diff --exit-code HEAD -- lake-manifest.json
 python3 tools/sync_auxiliary.py --check
 python3 tools/verify_auxiliary.py
 python3 tools/verify_full.py
@@ -29,7 +31,9 @@ python3 tools/verify_full.py
 
 The cache command retrieves the complete Mathlib import closure used by this project. The synchronization check verifies that the source inventory, aggregate imports and public-declaration audit cover the current files. The auxiliary command builds and audits the project. The final command separately checks the exact original types of `LinearPointwiseFull.mainTheorem` and `LinearPointwiseFull.weakMixingLimit` and their transitive axiom dependencies. It also checks formula (1.3), maximality and the [references in the compiled proof bodies](checks/proof_route.log).
 
-A successful full check returns exit code `0` and status `complete_relative_to_published_inputs`. Its optional `--foundational` mode also rejects the registered external mathematical axioms.
+A successful full check returns exit code `0` and status `complete_relative_to_published_inputs`. Its optional `--foundational` mode also rejects the registered external mathematical axioms. Do not run `lake update` to regenerate the pinned lockfile; restore it from the checked-out commit if missing.
+
+The verification scripts overwrite local logs and JSON reports in `checks/`. The unchanged `MANIFEST.sha256` records the original archive, not revised documentation, a revised diagnostic, or newly generated reports. To check the original archive, use a separate clean checkout of [the `snapshot-2026-12-12` tag](https://github.com/shuhaozhangyichen/linear-pointwise-averages-lean/tree/snapshot-2026-12-12) and run `sha256sum -c MANIFEST.sha256` there before running verification scripts.
 
 ## Recorded results and scope
 
@@ -48,6 +52,6 @@ The imported two-commuting theorem is replayed from its pinned Lean proof, with 
 
 ## GitHub-hosted checks
 
-The [Linear pointwise Lean checks workflow](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/actions/workflows/linear-pointwise-formalization.yml) reports results for individual commits. It runs the auxiliary audit and complete target certificate as separate jobs and uploads their check records. Consult that run's status and logs for its outcome. The committed records describe the source snapshot verified locally.
+The [original website repository's Linear pointwise Lean checks workflow](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/actions/workflows/linear-pointwise-formalization.yml) runs the auxiliary audit and complete target certificate as separate jobs and uploads their records. These are historical checks of that repository, not CI results for this standalone repository. The standalone repository's [import workflow](.github/workflows/import-original-snapshot.yml) is for archive import, not Lean verification. The committed records describe the original source snapshot verified locally.
 
 Lean installations, dependency checkouts and build caches are reproducible local resources. A source distribution needs the toolchain pin, Lake configuration and manifest, project-owned source, registry and check records. It need not bundle the compiled dependencies.

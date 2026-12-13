@@ -194,7 +194,7 @@ def main() -> int:
 
     manifest_path = ROOT / "lake-manifest.json"
     if not manifest_path.exists():
-        report["reasons"].append("Dependency lockfile is missing; run lake update.")
+        report["reasons"].append("Dependency lockfile is missing; restore the pinned lake-manifest.json from the checked-out commit.")
     else:
         manifest = json.loads(manifest_path.read_text())
         revisions = {p["name"].strip("«»"): p.get("rev") for p in manifest.get("packages", [])}

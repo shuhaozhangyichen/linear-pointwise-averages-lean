@@ -20,7 +20,7 @@ The manuscript claims almost-everywhere convergence of finite linear multiple er
 - [Main proof](../LinearPointwiseFull/MainTheorem.lean)
 - [Original verification report](../checks/verification_status.json)
 - [Registered external inputs](../EXTERNAL_INPUTS.json)
-- [Original detailed README](../README.md)
+- [Detailed README](../README.md)
 
 ## Original public record (UTC)
 
@@ -31,11 +31,11 @@ The project maintainer reports that the initial proof development and completion
 - [Author's verification report: 2026-12-12 06:42:01 UTC](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/f4a42cc88c3f3dce6766aedbb367d35687a26018/projects/linear-pointwise-averages/formalization/checks/verification_status.json)
 - [Updated characteristic-factor proof and final archived snapshot: 2026-12-12 06:51:50](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/commit/f4a42cc88c3f3dce6766aedbb367d35687a26018)
 
-The dates above are the original commit/report timestamps; they are not a claim of independent verification or worldwide priority. The standalone mirror was established on 2026-12-13. The original 337 files are copied without edits from the pinned snapshot and can be checked against MANIFEST.sha256.
+The dates above are the original commit/report timestamps; they are not a claim of independent verification or worldwide priority. The standalone mirror was established on 2026-12-13. The original 337 files were copied without edits from the pinned snapshot. Verify the original archive against `MANIFEST.sha256` in a clean checkout of [the `snapshot-2026-12-12` tag](https://github.com/shuhaozhangyichen/linear-pointwise-averages-lean/tree/snapshot-2026-12-12), before running checks. Later reproduction fixes on `main` and regenerated local reports are not part of that original checksum claim.
 
 ## Reproduce from this repository root
 
-Run `lake exe cache get`, `python3 tools/sync_auxiliary.py --check`, `python3 tools/verify_auxiliary.py`, and `python3 tools/verify_full.py` using the pinned environment. See [ENVIRONMENT.md](../ENVIRONMENT.md). The original source README refers to the original website's subdirectory; this mirror is already at the package root.
+Run `lake exe cache get`, `python3 tools/sync_auxiliary.py --check`, `python3 tools/verify_auxiliary.py`, and `python3 tools/verify_full.py` from a fresh checkout at this package root, using the pinned environment. See [ENVIRONMENT.md](../ENVIRONMENT.md) for setup and preservation of the original check records. The standalone import workflow does not run the Lean certificate.
 
 [Original paper (external link only)](https://shuhaozhangyichen.github.io/papers/linear-pointwise-averages.pdf) · [Original source tree](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/tree/f4a42cc88c3f3dce6766aedbb367d35687a26018/projects/linear-pointwise-averages/formalization) · [Original manuscript mapping](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/f4a42cc88c3f3dce6766aedbb367d35687a26018/projects/linear-pointwise-averages/MANUSCRIPT_MAPPING.md)
 
