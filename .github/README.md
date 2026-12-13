@@ -18,6 +18,8 @@ The manuscript claims almost-everywhere convergence of finite linear multiple er
 
 ## Original public record (UTC)
 
+The project maintainer reports that the initial proof development and completion took place on **2026-12-12 (China Standard Time)**. This is an author-reported research date, distinct from the independently observable Git history below.
+
 - [Initial public Git commit: 2026-12-12 06:24:15](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/commit/9307c17e474b6a11ed720b5992bfa387ea2a07f3)
 - [Main theorem and weak-mixing certificate: 2026-12-12 06:24:16](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/commit/2a2225e0418502d2151aecdfb152c614c77a6a2f)
 - [Author's verification report: 2026-12-12 06:42:01 UTC](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/f4a42cc88c3f3dce6766aedbb367d35687a26018/projects/linear-pointwise-averages/formalization/checks/verification_status.json)
@@ -32,3 +34,10 @@ Run `lake exe cache get`, `python3 tools/sync_auxiliary.py --check`, `python3 to
 [Original paper (external link only)](https://shuhaozhangyichen.github.io/papers/linear-pointwise-averages.pdf) · [Original source tree](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/tree/f4a42cc88c3f3dce6766aedbb367d35687a26018/projects/linear-pointwise-averages/formalization) · [Original manuscript mapping](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/f4a42cc88c3f3dce6766aedbb367d35687a26018/projects/linear-pointwise-averages/MANUSCRIPT_MAPPING.md)
 
 The mathematical work and formalization were developed with AI assistance.
+
+## Public project records
+
+- [Lean Community project registration](https://github.com/leanprover-community/project-intentions/issues/61) (registered project; not proof certification).
+- [Google DeepMind Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/issues/10414) (statement proposal).
+- [Awesome AI-Solved Math](https://github.com/bonninr/awesome-ai-solved-math/issues/3) (entry suggestion).
+- [AI Math Catalogue](https://github.com/icyklop/ai-math-catalogue/issues/3) (entry suggestion).
