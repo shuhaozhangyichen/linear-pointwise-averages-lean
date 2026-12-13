@@ -1,0 +1,45 @@
+{
+  "title": "Pointwise convergence of linear multiple ergodic averages for one transformation: Lean 4 formalization",
+  "creators": [
+    {
+      "name": "Guo, Zhuowen"
+    },
+    {
+      "name": "Hu, Zongrui"
+    },
+    {
+      "name": "Wan, Renhui"
+    },
+    {
+      "name": "Xiao, Rongzhong"
+    },
+    {
+      "name": "Zhang, Shuhao",
+      "orcid": "0009-0006-8212-4489",
+      "affiliation": "University of Science and Technology of China"
+    }
+  ],
+  "description": "<p>Code-only Lean 4 formalization associated with the manuscript <em>Pointwise convergence of linear multiple ergodic averages for one transformation</em>. The manuscript claims almost-everywhere convergence of arbitrary finite linear multiple ergodic averages for one invertible measure-preserving transformation without a mixing assumption.</p><p>The authors' Lean 4.35.0 verification is relative to registered external mathematical axioms: 11 for bounded-input convergence and 9 for the weak-mixing limit and the distal characteristic-factor formula. This is not an independently certified or foundational proof. The general L^p and noninvertible extensions are outside the verified statements. The research and formalization were developed with AI assistance.</p><p>Original public code snapshot: 2026-12-12, <a href=\"https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/commit/f4a42cc88c3f3dce6766aedbb367d35687a26018\">Git commit f4a42cc</a>. Standalone code repository: 2026-12-13. This deposit contains source code, verification records, and build metadata; no manuscript PDF or TeX.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Furstenberg pointwise convergence problem",
+    "multiple ergodic averages",
+    "pointwise ergodic theorem",
+    "ergodic theory",
+    "dynamical systems",
+    "Lean 4",
+    "formalized mathematics",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://shuhaozhangyichen.github.io/papers/linear-pointwise-averages.html",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}
