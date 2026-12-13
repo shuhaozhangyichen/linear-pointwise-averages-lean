@@ -1,0 +1,98 @@
+name: Import original 2026-12-12 Lean snapshot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-original-snapshot.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'shuhaozhangyichen/linear-pointwise-averages-lean'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Copy and check only the public formalization subtree
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f lake-manifest.json; then echo 'Snapshot already present; refusing to overwrite.'; exit 0; fi
+          source_dir="$(mktemp -d)"
+          git -C "$source_dir" init -q
+          git -C "$source_dir" fetch --depth=1 'https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io.git' 'f4a42cc88c3f3dce6766aedbb367d35687a26018'
+          test "$(git -C "$source_dir" rev-parse FETCH_HEAD)" = 'f4a42cc88c3f3dce6766aedbb367d35687a26018'
+          git -C "$source_dir" archive FETCH_HEAD:projects/linear-pointwise-averages/formalization | tar -xf - -C "$GITHUB_WORKSPACE"
+          sha256sum --check --quiet MANIFEST.sha256
+          if find . -not -path './.git/*' -type f \( -iname '*.pdf' -o -iname '*.tex' \) | grep -q .; then echo 'Unexpected paper file'; exit 1; fi
+          git -C "$source_dir" ls-tree -r --name-only FETCH_HEAD:projects/linear-pointwise-averages/formalization > "$RUNNER_TEMP/original-paths.txt"
+          while IFS= read -r path; do git add -f -- "$path"; done < "$RUNNER_TEMP/original-paths.txt"
+          mkdir -p .github
+          cat > .github/README.md <<'EOF'
+          # Furstenberg's pointwise convergence problem — Lean 4
+          
+          **Pointwise convergence of linear multiple ergodic averages for one transformation**
+          
+          Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, and Shuhao Zhang.
+          
+          This standalone code archive preserves the original public Lean snapshot from **2026-12-12**, not a newly claimed proof date. It contains the formalization source and verification records only, not a copy of the manuscript.
+          
+          ## Result and verification status
+          
+          The manuscript claims almost-everywhere convergence of finite linear multiple ergodic averages for arbitrary integer powers of one invertible measure-preserving transformation, without a mixing hypothesis. The authors' Lean 4.35.0 report is **relative to registered external mathematical axioms** (11 for the bounded-input convergence theorem and 9 for the weak-mixing limit and the distal characteristic-factor formula). It is not foundational or independently certified. Review of the correspondence of external inputs with the cited literature remains necessary.
+          
+          - [Main formal statement](../LinearPointwiseFull/MainStatement.lean)
+          - [Main proof](../LinearPointwiseFull/MainTheorem.lean)
+          - [Original verification report](../checks/verification_status.json)
+          - [Registered external inputs](../EXTERNAL_INPUTS.json)
+          - [Original detailed README](../README.md)
+          
+          ## Original public record (UTC)
+          
+          - [Initial public Git commit: 2026-12-12 06:24:15](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/commit/9307c17e474b6a11ed720b5992bfa387ea2a07f3)
+          - [Main theorem and weak-mixing certificate: 2026-12-12 06:24:16](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/commit/2a2225e0418502d2151aecdfb152c614c77a6a2f)
+          - [Author's verification report: 2026-12-12 06:42:01 UTC](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/f4a42cc88c3f3dce6766aedbb367d35687a26018/projects/linear-pointwise-averages/formalization/checks/verification_status.json)
+          - [Updated characteristic-factor proof and final archived snapshot: 2026-12-12 06:51:50](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/commit/f4a42cc88c3f3dce6766aedbb367d35687a26018)
+          
+          The dates above are the original commit/report timestamps; they are not a claim of independent verification or worldwide priority. The standalone mirror was established on 2026-12-13. The original 337 files are copied without edits from the pinned snapshot and can be checked against MANIFEST.sha256.
+          
+          ## Reproduce from this repository root
+          
+          Run `lake exe cache get`, `python3 tools/sync_auxiliary.py --check`, `python3 tools/verify_auxiliary.py`, and `python3 tools/verify_full.py` using the pinned environment. See [ENVIRONMENT.md](../ENVIRONMENT.md). The original source README refers to the original website's subdirectory; this mirror is already at the package root.
+          
+          [Original paper (external link only)](https://shuhaozhangyichen.github.io/papers/linear-pointwise-averages.pdf) · [Original source tree](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/tree/f4a42cc88c3f3dce6766aedbb367d35687a26018/projects/linear-pointwise-averages/formalization) · [Original manuscript mapping](https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/blob/f4a42cc88c3f3dce6766aedbb367d35687a26018/projects/linear-pointwise-averages/MANUSCRIPT_MAPPING.md)
+          
+          The mathematical work and formalization were developed with AI assistance.
+          EOF
+          cat > CITATION.cff <<'EOF'
+          cff-version: 1.2.0
+          message: "If you use this code, please cite the authors and the original 2026-12-12 snapshot."
+          title: "Pointwise convergence of linear multiple ergodic averages for one transformation: Lean 4 formalization"
+          authors:
+            - family-names: Guo
+              given-names: Zhuowen
+            - family-names: Hu
+              given-names: Zongrui
+            - family-names: Wan
+              given-names: Renhui
+            - family-names: Xiao
+              given-names: Rongzhong
+            - family-names: Zhang
+              given-names: Shuhao
+          date-released: 2026-12-12
+          version: "2026-12-12"
+          repository-code: "https://github.com/shuhaozhangyichen/linear-pointwise-averages-lean"
+          url: "https://github.com/shuhaozhangyichen/shuhaozhangyichen.github.io/tree/f4a42cc88c3f3dce6766aedbb367d35687a26018/projects/linear-pointwise-averages/formalization"
+          abstract: "Original public snapshot dated 2026-12-12; standalone mirror established 2026-12-13. Lean formalization relative to registered external mathematical inputs."
+          keywords:
+            - ergodic theory
+            - Furstenberg
+            - pointwise convergence
+            - multiple ergodic averages
+            - Lean 4
+          EOF
+          git add .github/README.md CITATION.cff
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Archive the original 2026-12-12 Lean formalization snapshot" -m "Source commit f4a42cc88c3f3dce6766aedbb367d35687a26018; preserve all authors and original verification records."
+          git push origin HEAD:main
