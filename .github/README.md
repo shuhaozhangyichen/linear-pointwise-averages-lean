@@ -6,6 +6,10 @@ Zhuowen Guo, Zongrui Hu, Renhui Wan, Rongzhong Xiao, and Shuhao Zhang.
 
 This standalone code archive preserves the original public Lean snapshot from **2026-12-12**, not a newly claimed proof date. It contains the formalization source and verification records only, not a copy of the manuscript.
 
+中文：单一变换下线性多重遍历平均的点态收敛（Furstenberg 点态遍历问题）。张书豪（Shuhao Zhang）等五位作者的 Lean 4 形式化代码；验证相对于登记的外部数学定理，尚无独立认证。
+
+[Academic project page / 论文介绍](https://shuhaozhangyichen.github.io/papers/linear-pointwise-averages.html) · [Software Heritage permanent source archive](https://archive.softwareheritage.org/swh:1:rev:3278452c037068eabb8a5b07a3d681b1621215fe/) · [Download original code release](https://github.com/shuhaozhangyichen/linear-pointwise-averages-lean/releases/tag/snapshot-2026-12-12)
+
 ## Result and verification status
 
 The manuscript claims almost-everywhere convergence of finite linear multiple ergodic averages for arbitrary integer powers of one invertible measure-preserving transformation, without a mixing hypothesis. The authors' Lean 4.35.0 report is **relative to registered external mathematical axioms** (11 for the bounded-input convergence theorem and 9 for the weak-mixing limit and the distal characteristic-factor formula). It is not foundational or independently certified. Review of the correspondence of external inputs with the cited literature remains necessary.
@@ -41,3 +45,4 @@ The mathematical work and formalization were developed with AI assistance.
 - [Google DeepMind Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/issues/10414) (statement proposal).
 - [Awesome AI-Solved Math](https://github.com/bonninr/awesome-ai-solved-math/issues/3) (entry suggestion).
 - [AI Math Catalogue](https://github.com/icyklop/ai-math-catalogue/issues/3) (entry suggestion).
+- [Formalization Corpus](https://github.com/dzackgarza/formalization-corpus/issues/27) (source-index proposal).
